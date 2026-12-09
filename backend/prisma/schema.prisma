@@ -1,0 +1,50 @@
+// ============================================================
+// prisma/schema.prisma
+// The single source of truth for the database structure.
+// Edit this file, then run:
+//   npx prisma migrate dev --name describe_your_change
+// Prisma turns this into real SQL and updates the database.
+// ============================================================
+
+generator client {
+  // Generates a JavaScript client we import in server code.
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // SQLite = a single database file on disk (easy for learning).
+  // Later we change this to "mysql" and the URL in .env.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------------------------
+// User: the agency staff member who can log in to the dashboard.
+// No sign-up page exists; the first user is created by prisma/seed.js.
+// ------------------------------------------------------------
+model User {
+  id        Int      @id @default(autoincrement()) // 1, 2, 3, ...
+  email     String   @unique                       // no two users share an email
+  password  String                                 // stores a bcrypt HASH, never plain text
+  createdAt DateTime @default(now())               // set automatically on insert
+}
+
+// ------------------------------------------------------------
+// Lead: one customer inquiry submitted from the public quote form.
+// ------------------------------------------------------------
+model Lead {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String
+  phone     String
+  service   String                                 // Web Development | SEO | Digital Marketing
+  message   String
+  status    String   @default("New")               // New | Contacted | Qualified | Closed
+  notes     String?                                // "?" = optional (NULL allowed)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt                    // auto-updates on every change
+
+  // Indexes make filtering by status / sorting by date faster.
+  @@index([status])
+  @@index([createdAt])
+}

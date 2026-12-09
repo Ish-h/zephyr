@@ -1,0 +1,62 @@
+# ============================================================
+# Root .gitignore — protects secrets and generated files.
+# Each app also has its own .gitignore with framework-specific
+# entries; this one covers the whole repository.
+# ============================================================
+
+# Dependencies (recreated by npm install)
+node_modules/
+**/node_modules/
+
+# Next.js build output
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Environment files: real secrets must never be committed.
+# The .example templates are safe to share, so un-ignore them.
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Local SQLite database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma generated client
+**/generated/prisma
+
+# Deployment tooling
+.vercel/
+.railway/
+
+# Operating system and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# ------------------------------------------------------------
+# Personal study material.
+# The step-by-step guides stay on this machine and are never
+# published. The screenshots are kept because README.md shows
+# them.
+# ------------------------------------------------------------
+docs/*.md
+docs/*.docx
+!docs/screenshots/

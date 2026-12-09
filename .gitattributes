@@ -1,0 +1,13 @@
+# Let Git store text files with normal line endings and check them out
+# in whatever style the operating system prefers. This stops Windows
+# and Mac/Linux contributors from rewriting every line of every file.
+* text=auto
+
+# Keep these byte-for-byte so they never get corrupted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+*.docx binary

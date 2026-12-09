@@ -1,0 +1,14 @@
+# Dependencies (recreated with npm install)
+node_modules/
+
+# Secrets — never push these to GitHub
+.env
+
+# Local SQLite database files (used in the learning phase)
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+/generated/prisma

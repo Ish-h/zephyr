@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------
+   Global design tokens.
+   Tailwind v4 reads these from CSS (no tailwind.config.js needed).
+
+   The palette is cherry-inspired:
+     cocoa      #2C120D  — darkest text, headers, footer
+     mulberry   #630625  — deep berry, badges, success states
+     cherry     #A43255  — primary accent, buttons, links
+     linen      #EFEADC  — warm section background
+     porcelain  #FEFDFB  — cards and page surface
+   Each colour also has a 50–950 scale so Tailwind can build
+   tints and shades such as bg-cherry-50 or text-cocoa-800.
+   ------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --color-cocoa-50: #fbf3f0;
+  --color-cocoa-100: #f4e2dc;
+  --color-cocoa-200: #e8c4b8;
+  --color-cocoa-300: #d69b89;
+  --color-cocoa-400: #bf6f59;
+  --color-cocoa-500: #a14a35;
+  --color-cocoa-600: #813324;
+  --color-cocoa-700: #63251a;
+  --color-cocoa-800: #471a12;
+  --color-cocoa-900: #2c120d;
+  --color-cocoa-950: #190906;
+
+  --color-mulberry-50: #fbedf2;
+  --color-mulberry-100: #f7d8e2;
+  --color-mulberry-200: #efadc1;
+  --color-mulberry-300: #e27d9d;
+  --color-mulberry-400: #cb4e77;
+  --color-mulberry-500: #ae2c5b;
+  --color-mulberry-600: #8e1b4a;
+  --color-mulberry-700: #630625;
+  --color-mulberry-800: #4b041c;
+  --color-mulberry-900: #33020f;
+  --color-mulberry-950: #1e0108;
+
+  --color-cherry-50: #fceff3;
+  --color-cherry-100: #f9dde4;
+  --color-cherry-200: #f2b8c8;
+  --color-cherry-300: #e68ba5;
+  --color-cherry-400: #d05c7c;
+  --color-cherry-500: #a43255;
+  --color-cherry-600: #8a2847;
+  --color-cherry-700: #6e1f39;
+  --color-cherry-800: #55172c;
+  --color-cherry-900: #3d1020;
+  --color-cherry-950: #240913;
+
+  --color-linen-50: #fbf9f3;
+  --color-linen-100: #f7f3e8;
+  --color-linen-200: #efeade;
+  --color-linen-300: #e3dbc7;
+  --color-linen-400: #d2c7a9;
+  --color-linen-500: #beaf8c;
+  --color-linen-600: #a08f6d;
+  --color-linen-700: #7f714f;
+  --color-linen-800: #62563b;
+  --color-linen-900: #463d29;
+
+  --color-porcelain: #fefdfb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-porcelain);
+  color: var(--color-cocoa-900);
+}
+
+/* Text selection uses the brand cherry instead of the browser default. */
+::selection {
+  background-color: var(--color-cherry-600);
+  color: var(--color-porcelain);
+}
