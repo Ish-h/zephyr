@@ -27,7 +27,11 @@ async function main() {
   });
 
   console.log(`✅ Admin ready: ${user.email}`);
-  console.log(`   Password (plain, for login testing): ${plainPassword}`);
+  // Never print the password on a hosted server: logs are retained and
+  // readable by anyone with dashboard access. Locally it is handy.
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`   Password (plain, for login testing): ${plainPassword}`);
+  }
 }
 
 main()
