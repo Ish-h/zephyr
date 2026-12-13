@@ -12,9 +12,11 @@ generator client {
 }
 
 datasource db {
-  // SQLite = a single database file on disk (easy for learning).
-  // Later we change this to "mysql" and the URL in .env.
-  provider = "sqlite"
+  // SQLite was used while learning: one file on disk, no install.
+  // Production uses MySQL, because a hosted container has no
+  // permanent disk and would lose the file on every restart.
+  // Switch the URL in .env, then run `npx prisma migrate deploy`.
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -35,12 +37,17 @@ model User {
 model Lead {
   id        Int      @id @default(autoincrement())
   fullName  String
-  email     String
+  // MySQL's default VARCHAR(191) is too narrow for a 254-character
+  // address, which the API accepts. SQLite never complained because
+  // it ignores length limits entirely.
+  email     String   @db.VarChar(254)
   phone     String
   service   String                                 // Web Development | SEO | Digital Marketing
-  message   String
+  // MySQL would otherwise create VARCHAR(191); the API allows 2000
+  // characters, so these need TEXT to avoid a P2000 "value too long".
+  message   String   @db.Text
   status    String   @default("New")               // New | Contacted | Qualified | Closed
-  notes     String?                                // "?" = optional (NULL allowed)
+  notes     String?  @db.Text                      // "?" = optional (NULL allowed)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt                    // auto-updates on every change
 
