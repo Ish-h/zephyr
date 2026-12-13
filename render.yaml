@@ -1,0 +1,34 @@
+# ============================================================
+# render.yaml — Infrastructure as code for the API.
+#
+# Render reads this file when you choose "New → Blueprint" and
+# creates the web service with the right settings, instead of you
+# typing build commands into a form and hoping they match.
+#
+# The database is NOT defined here: it lives at Aiven, because
+# Render's free Postgres expires after 30 days.
+# ============================================================
+services:
+  - type: web
+    name: zephyr-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      # sync: false means "do not store this in Git — ask me for the
+      # value in the dashboard". Used for anything secret or specific.
+      - key: DATABASE_URL
+        sync: false
+      # Render generates a 256-bit random value and keeps it secret.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # CORS_ORIGIN is added after Vercel gives you the site URL,
+      # so that the API only accepts browser calls from that origin.
